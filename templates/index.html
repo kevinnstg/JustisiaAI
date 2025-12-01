@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justisia AI - Asisten Hukum Cerdas</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Justisia AI</h1>
+            <p>Ceritakan masalah hukum Anda, kami bantu temukan pasalnya.</p>
+            <a href="/admin" class="admin-link">Admin Panel</a>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <textarea id="kronologiInput" placeholder="Contoh: Motor saya hilang saat diparkir di depan toko..."></textarea>
+                <button id="analyzeBtn">Analisis Kasus</button>
+            </div>
+
+            <div id="loading" class="hidden">Menganalisis...</div>
+
+            <div id="resultsSection" class="hidden">
+                <h2>Rekomendasi Pasal</h2>
+                <div id="resultsList"></div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 Justisia AI</p>
+        </footer>
+    </div>
+
+    <!-- Dictionary Modal -->
+    <div id="dictionaryModal" class="modal hidden">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="termTitle"></h3>
+            <p id="termDefinition"></p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
